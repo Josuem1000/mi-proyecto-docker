@@ -2,30 +2,66 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Mi Proyecto AWS</title>
+    <title>Registro de Estudiantes</title>
     <style>
-        body { font-family: Arial; text-align: center; margin-top: 50px; background: #232f3e; color: white; }
-        button { padding: 10px 20px; font-size: 16px; background: #ff9900; border: none; cursor: pointer; font-weight: bold; border-radius: 5px; margin-bottom: 20px;}
-        pre { text-align: left; background: #000; padding: 20px; border-radius: 8px; display: inline-block; min-width: 50%; }
+        body { font-family: Arial; text-align: center; margin-top: 30px; background: #232f3e; color: white; }
+        input { padding: 10px; margin: 5px; border-radius: 5px; border: none; width: 250px; }
+        button { padding: 10px 20px; font-size: 16px; background: #ff9900; border: none; cursor: pointer; font-weight: bold; border-radius: 5px; }
+        pre { text-align: left; background: #000; padding: 20px; border-radius: 8px; display: inline-block; min-width: 50%; margin-top: 20px; }
+        .form-container { background: #1a2433; padding: 20px; border-radius: 8px; display: inline-block; margin-bottom: 20px; }
     </style>
 </head>
 <body>
-    <h1>Frontend funcionando 🚀</h1>
-    <p>Haz clic para probar la conexión con el Backend y la Base de Datos:</p>
-    <button onclick="probarConexion()">Probar Flujo Completo</button>
+    <h1>Registro de Estudiantes 🎓</h1>
+    
+    <div class="form-container">
+        <h3>Ingresar nuevo estudiante</h3>
+        <input type="text" id="nombre" placeholder="Nombre completo"><br>
+        <input type="email" id="correo" placeholder="Correo electrónico"><br>
+        <button onclick="registrarEstudiante()">Guardar Estudiante</button>
+    </div>
+
     <br>
+    <button onclick="listarEstudiantes()" style="background: #00bcd4; color: white;">Ver Lista de Estudiantes</button>
+    
+    <br><br>
     <pre id="resultado">Esperando acción...</pre>
 
     <script>
-        async function probarConexion() {
+        async function registrarEstudiante() {
+            const nombre = document.getElementById('nombre').value;
+            const correo = document.getElementById('correo').value;
             const caja = document.getElementById('resultado');
-            caja.textContent = "Conectando...";
+            
+            if(!nombre || !correo) {
+                caja.textContent = "Por favor, llena todos los campos.";
+                return;
+            }
+
             try {
-                const res = await fetch('http://localhost:3000/api/datos');
+                const res = await fetch('http://localhost:3000/api/estudiantes', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nombre, correo })
+                });
+                const data = await res.json();
+                caja.textContent = data.mensaje;
+                document.getElementById('nombre').value = "";
+                document.getElementById('correo').value = "";
+            } catch (error) {
+                caja.textContent = "Error al registrar.";
+            }
+        }
+
+        async function listarEstudiantes() {
+            const caja = document.getElementById('resultado');
+            caja.textContent = "Cargando...";
+            try {
+                const res = await fetch('http://localhost:3000/api/estudiantes');
                 const data = await res.json();
                 caja.textContent = JSON.stringify(data, null, 2);
             } catch (error) {
-                caja.textContent = "Error: Asegúrate de que el backend esté corriendo y espera unos segundos.";
+                caja.textContent = "Error al cargar la lista.";
             }
         }
     </script>
