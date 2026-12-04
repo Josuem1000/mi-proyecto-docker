@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Proyecto AWS</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 50px; background: #232f3e; color: white; }
+        button { padding: 10px 20px; font-size: 16px; background: #ff9900; border: none; cursor: pointer; font-weight: bold; border-radius: 5px; margin-bottom: 20px;}
+        pre { text-align: left; background: #000; padding: 20px; border-radius: 8px; display: inline-block; min-width: 50%; }
+    </style>
+</head>
+<body>
+    <h1>Frontend funcionando 🚀</h1>
+    <p>Haz clic para probar la conexión con el Backend y la Base de Datos:</p>
+    <button onclick="probarConexion()">Probar Flujo Completo</button>
+    <br>
+    <pre id="resultado">Esperando acción...</pre>
+
+    <script>
+        async function probarConexion() {
+            const caja = document.getElementById('resultado');
+            caja.textContent = "Conectando...";
+            try {
+                const res = await fetch('http://localhost:3000/api/datos');
+                const data = await res.json();
+                caja.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                caja.textContent = "Error: Asegúrate de que el backend esté corriendo y espera unos segundos.";
+            }
+        }
+    </script>
+</body>
+</html>

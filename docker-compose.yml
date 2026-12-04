@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: mi_base_de_datos
+    restart: always
+    environment:
+      POSTGRES_USER: usuario
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: midb
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - red_interna
+
+  backend:
+    build: ./backend
+    container_name: mi_backend
+    restart: always
+    environment:
+      DB_HOST: db
+      DB_USER: usuario
+      DB_PASSWORD: password123
+      DB_NAME: midb
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    networks:
+      - red_interna
+
+  frontend:
+    build: ./frontend
+    container_name: mi_frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - red_interna
+
+  portainer:
+    image: portainer/portainer-ce:latest
+    container_name: portainer
+    restart: always
+    ports:
+      - "9000:9000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+    networks:
+      - red_interna
+
+networks:
+  red_interna:
+    driver: bridge
+
+volumes:
+  db_data:
+  portainer_data:
