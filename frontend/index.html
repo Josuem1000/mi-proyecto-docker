@@ -58,7 +58,7 @@
 
             try {
                 caja.textContent = "Guardando...";
-                const res = await fetch('http://localhost:3000/api/estudiantes', {
+                const res = await fetch('http://18.220.98.222:3000/api/estudiantes', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ nombre, correo })
@@ -81,7 +81,7 @@
             const caja = document.getElementById('resultado');
             caja.textContent = "Cargando lista...";
             try {
-                const res = await fetch('http://localhost:3000/api/estudiantes');
+                const res = await fetch('http://18.220.98.222:3000/api/estudiantes');
                 const data = await res.json();
                 caja.textContent = JSON.stringify(data, null, 2);
             } catch (error) {
